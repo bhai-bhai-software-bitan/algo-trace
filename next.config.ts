@@ -6,6 +6,9 @@ const nextConfig: NextConfig = {
   images: {
     unoptimized: true,
   },
+  experimental: {
+    agentUpgrade: "security",
+  },
   // This create-next-app version compiles Tailwind through the Turbopack CSS loader.
   turbopack: {
     rules: {
