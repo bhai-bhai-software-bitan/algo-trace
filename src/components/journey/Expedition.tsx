@@ -5,6 +5,7 @@ import Library from "@/components/journey/Library";
 import MasteryReport from "@/components/journey/MasteryReport";
 import Trail from "@/components/journey/Trail";
 import Trophies from "@/components/journey/Trophies";
+import SaveLoad from "@/components/SaveLoad";
 import { nextActivity, summary } from "@/lib/mastery/progress";
 import { useProfile } from "@/lib/profile/use-profile";
 import type { LevelId } from "@/types/mastery";
@@ -30,6 +31,10 @@ export default function Expedition() {
   return (
     <div className="bg-[#071816] py-6 text-teal-50 md:py-8">
       <div className="mx-auto w-full max-w-6xl space-y-8 px-4 md:px-8">
+        <div className="flex items-center justify-between gap-3">
+          <h1 className="text-2xl font-semibold tracking-tight">Journey</h1>
+          <SaveLoad />
+        </div>
         <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_22rem]">
           <Trail
             selected={selected}

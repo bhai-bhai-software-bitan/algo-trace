@@ -10,6 +10,7 @@ test('exports and restores a local save in a second browser context', async ({ p
   const file = await download.path();
   const other = await browser.newPage();
   await other.goto('/');
+  await other.getByRole('button', { name: 'Save', exact: true }).click();
   await other.getByLabel('Import save').setInputFiles(file!);
   await other.getByRole('button', { name: 'Replace with imported save' }).click();
   await expect(other.getByRole('button', { name: 'Start Level 00' })).toBeVisible();

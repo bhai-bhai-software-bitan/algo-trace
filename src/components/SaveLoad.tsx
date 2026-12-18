@@ -26,7 +26,7 @@ export default function SaveLoad() {
     <>
       <button
         type="button"
-        className="inline-flex min-h-11 items-center rounded-lg px-2 text-sm font-semibold text-slate-100"
+        className="inline-flex min-h-11 items-center rounded-lg border border-teal-700 px-3 text-sm font-semibold text-teal-50"
         onClick={() => dialogRef.current?.showModal()}
       >
         Save
