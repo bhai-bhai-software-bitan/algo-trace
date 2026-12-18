@@ -24,12 +24,12 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
       <body className="flex min-h-full flex-col bg-slate-950 font-sans text-slate-100">
         <header className="sticky top-0 z-20 border-b border-slate-800 bg-slate-950/90 backdrop-blur">
           <div className="mx-auto flex h-14 max-w-7xl items-center justify-between px-4 md:px-8">
-            <Link href="/" className="text-sm font-black tracking-tight text-slate-100">
-              AlgoTrace <span className="text-indigo-400">Vision150</span>
-            </Link>
-            <Link href="/" className="text-xs font-semibold text-slate-400 hover:text-slate-200">
-              NeetCode 150
-            </Link>
+            <Link href="/" className="text-sm font-black tracking-tight text-slate-100">AlgoTrace</Link>
+            <nav className="flex gap-4 text-xs font-semibold text-slate-300">
+              <Link href="/">Journey</Link>
+              <Link href="/guide/">Knowledge</Link>
+              <Link href="/#library">Library</Link>
+            </nav>
           </div>
         </header>
         <div className="flex-1">{children}</div>

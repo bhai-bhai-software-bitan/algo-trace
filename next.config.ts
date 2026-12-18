@@ -9,6 +9,7 @@ const nextConfig: NextConfig = {
   experimental: {
     agentUpgrade: "security",
   },
+  allowedDevOrigins: ["127.0.0.1"],
   // This create-next-app version compiles Tailwind through the Turbopack CSS loader.
   turbopack: {
     rules: {

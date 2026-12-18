@@ -1,4 +1,5 @@
-import type { BossVariant, Challenge, LevelId, QuizItem, TestCase } from '@/types/mastery';
+import type { BossVariant, Challenge, LevelId, QuizItem } from '@/types/mastery';
+import type { TestCase } from '@/types/problem';
 
 function example(id: string, args: unknown[], expected: unknown): TestCase {
   return { id, label: id, inputSummary: JSON.stringify(args), args, expected };

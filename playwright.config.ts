@@ -15,7 +15,7 @@ export default defineConfig({
       ? `python3 -m http.server ${port} --bind 127.0.0.1 --directory out`
       : `pnpm exec next dev -p ${port}`,
     url: `http://127.0.0.1:${port}`,
-    reuseExistingServer: !process.env.CI,
+    reuseExistingServer: false,
     timeout: 120_000,
   },
 });
