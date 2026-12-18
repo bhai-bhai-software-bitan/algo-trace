@@ -1,6 +1,6 @@
-# Sit down → start here
+# Sit down and continue
 
-**Goal date:** 9 Jan · **Time:** 1 hour (max 2) · **Language:** JavaScript on AlgoTrace
+There is no deadline. Open AlgoTrace, then **Continue journey**. A useful session is about one hour: 5 minutes recalling the template, 40 minutes solving, 15 minutes reviewing.
 
 ## Today (9 Dec = Day 1)
 

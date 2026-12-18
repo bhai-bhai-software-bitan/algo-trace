@@ -1,8 +1,8 @@
-# Agoda / Grab pattern crash (9 Dec → 9 Jan)
+# Agoda / Grab pattern journey
 
-One-month, ~**1 hour/day** prep aimed at interview speed: spot the pattern, drop a JavaScript template, finish Easy/Medium Agoda–Grab shapes. Practice lives in [AlgoTrace](https://algotrace-ac31a.web.app/) (this repo).
+Read this in the app at `/guide/` so you can start from any computer. There is no deadline.
 
-**When you sit down:** open [START.md](./START.md) — one-glance routine + Day 1.
+**When you sit down:** open the site, choose **Continue journey**, and follow the current level.
 
 ## How to run the month
 

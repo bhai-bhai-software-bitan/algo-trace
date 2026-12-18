@@ -16,9 +16,9 @@ The home page has two groups.
 
 Search works by title, company, algorithm, or LeetCode number. Typing `Agoda`, `Grab`, or `739` filters the list.
 
-## Interview prep (Agoda / Grab)
+## Interview prep
 
-A 30-day, ~1h/day **pattern-first** path (9 Dec → 9 Jan) lives in [`docs/interview-prep/`](docs/interview-prep/). The home page **Pattern path** section lists the same days from [`src/data/study-path.ts`](src/data/study-path.ts) with links into each problem.
+The home page is the Expedition journey: 13 self-paced levels, practical boss challenges, and a searchable problem library. The same preparation notes are readable at `/guide/` without opening the repository. Progress stays in the browser and can be exported as one JSON file.
 
 ## What a problem page does
 
