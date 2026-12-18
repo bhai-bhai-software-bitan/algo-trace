@@ -1,11 +1,11 @@
 'use client';
 
-import { useCallback, useEffect, useState } from 'react';
 import { emptyProfile, transition } from '@/lib/mastery/progress';
 import { migrateLegacy } from '@/lib/profile/legacy';
 import { readActive, replaceProfile } from '@/lib/profile/store';
 import { encodeSave, previewSave } from '@/lib/profile/transfer';
 import type { Profile, ProgressEvent } from '@/types/mastery';
+import { useCallback, useEffect, useState } from 'react';
 
 export interface ProfileSnapshot {
   profile: Profile;

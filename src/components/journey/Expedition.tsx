@@ -1,34 +1,54 @@
-'use client';
+"use client";
 
-import { useState } from 'react';
-import LevelPanel from '@/components/journey/LevelPanel';
-import Library from '@/components/journey/Library';
-import MasteryReport from '@/components/journey/MasteryReport';
-import Trail from '@/components/journey/Trail';
-import Trophies from '@/components/journey/Trophies';
-import SaveLoad from '@/components/SaveLoad';
-import { summary } from '@/lib/mastery/progress';
-import { useProfile } from '@/lib/profile/use-profile';
-import type { LevelId } from '@/types/mastery';
+import LevelPanel from "@/components/journey/LevelPanel";
+import Library from "@/components/journey/Library";
+import MasteryReport from "@/components/journey/MasteryReport";
+import Trail from "@/components/journey/Trail";
+import Trophies from "@/components/journey/Trophies";
+import { nextActivity, summary } from "@/lib/mastery/progress";
+import { useProfile } from "@/lib/profile/use-profile";
+import type { LevelId } from "@/types/mastery";
+import { useRouter } from "next/navigation";
+import { useState } from "react";
 
 export default function Expedition() {
   const profileApi = useProfile();
   const data = summary(profileApi.profile);
-  const [selected, setSelected] = useState<LevelId>('00');
+  const activity = nextActivity(profileApi.profile);
+  const router = useRouter();
+  const [selected, setSelected] = useState<LevelId>("00");
+  const startLabel =
+    Object.keys(profileApi.profile.missions).length === 0
+      ? "Start Level 00"
+      : "Continue journey";
+  const href =
+    activity.kind === "boss"
+      ? `/levels/${activity.levelId}/boss/`
+      : activity.slug
+        ? `/problems/${activity.slug}/`
+        : `/levels/${activity.levelId}/`;
   return (
-    <div className="space-y-8 bg-[#071816] px-4 py-6 text-teal-50">
-      <div className="mx-auto grid max-w-6xl gap-6 lg:grid-cols-[1.1fr_0.9fr]">
-        <div className="order-2 lg:order-1">
-          <Trail selected={selected} onSelect={setSelected} mastered={data.mastered} unlocked={data.unlocked} />
+    <div className="bg-[#071816] py-6 text-teal-50 md:py-8">
+      <div className="mx-auto w-full max-w-6xl space-y-8 px-4 md:px-8">
+        <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_22rem]">
+          <Trail
+            selected={selected}
+            onSelect={setSelected}
+            mastered={data.mastered}
+            unlocked={data.unlocked}
+            startLabel={selected === activity.levelId ? startLabel : undefined}
+            onStart={() => router.push(href)}
+          />
+          <div className="space-y-4">
+            <div className="hidden lg:block">
+              <LevelPanel id={selected} profile={profileApi.profile} />
+            </div>
+            <Trophies profile={profileApi.profile} />
+            <MasteryReport profile={profileApi.profile} />
+          </div>
         </div>
-        <div className="order-1 space-y-4 lg:order-2">
-          <LevelPanel id={selected} profile={profileApi.profile} />
-          <Trophies profile={profileApi.profile} />
-          <MasteryReport profile={profileApi.profile} />
-          <SaveLoad />
-        </div>
+        <Library />
       </div>
-      <div className="mx-auto max-w-6xl"><Library /></div>
     </div>
   );
 }
