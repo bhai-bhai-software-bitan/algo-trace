@@ -289,6 +289,10 @@ export function studyDaysByPhase(phaseId: StudyPhaseId): StudyDay[] {
   return STUDY_DAYS.filter((day) => day.phase === phaseId);
 }
 
+export { LEVELS, levelById } from './curriculum';
+export { LESSONS } from './lessons';
+export type { Level, Lesson, LevelId } from '@/types/mastery';
+
 export function allStudySlugs(): string[] {
   const slugs = new Set<string>();
   for (const day of STUDY_DAYS) {

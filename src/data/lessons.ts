@@ -1,0 +1,131 @@
+import type { Lesson, LevelId } from '@/types/mastery';
+import { LEVELS } from '@/data/curriculum';
+
+function lesson(id: LevelId, body: Omit<Lesson, 'levelId'>): Lesson {
+  return { levelId: id, ...body };
+}
+
+export const LESSONS: Record<LevelId, Lesson> = {
+  '00': lesson('00', {
+    when: 'Before a pattern, name the input size, empty case, and the cost of the structure you reach for.',
+    whenNot: 'Do not jump to a clever structure when a single pass already meets the limit.',
+    counterexample: 'Sorting to find one duplicate is correct but slower than a set when order does not matter.',
+    skeleton: 'function solve(nums) {\n  const seen = new Set();\n  for (const value of nums) {\n    if (seen.has(value)) return true;\n    seen.add(value);\n  }\n  return false;\n}',
+    costs: 'Array index O(1). Map/set average O(1). Sort O(n log n). Stack and queue ends O(1).',
+    trickyInput: 'n = 0, one element, and JavaScript sort without a numeric comparator.',
+    steps: [
+      { title: 'Read the limit', body: 'Say what n can be and which output is required.' },
+      { title: 'Pick the structure', body: 'Hash for seen values, stack for undo, two indexes for a sorted pair.' },
+    ],
+  }),
+  '01': lesson('01', {
+    when: 'You need a complement, a count, or a group you have already seen.',
+    whenNot: 'A hash map does not keep order unless you store it yourself.',
+    counterexample: 'Two Sum with a map fails if you store the current index before checking its complement.',
+    skeleton: 'const seen = new Map();\nfor (let i = 0; i < nums.length; i++) {\n  const need = target - nums[i];\n  if (seen.has(need)) return [seen.get(need), i];\n  seen.set(nums[i], i);\n}',
+    costs: 'One pass, O(n) time and O(n) extra space.',
+    trickyInput: '[3, 3], target 6 uses the first 3, not the same index twice.',
+    steps: [{ title: 'Check then store', body: 'Look up the needed value before writing the current one.' }],
+  }),
+  '02': lesson('02', {
+    when: 'The array is sorted, or sorting it does not destroy the answer.',
+    whenNot: 'Do not sort when the original indexes are the answer unless you store them.',
+    counterexample: 'Moving both pointers after one 3Sum match skips a second pair that shares an end.',
+    skeleton: 'let left = 0, right = nums.length - 1;\nwhile (left < right) {\n  const sum = nums[left] + nums[right];\n  if (sum === target) return [left, right];\n  if (sum < target) left++; else right--;\n}',
+    costs: 'Sort O(n log n), then pointers O(n). Extra space O(1) aside from the answer.',
+    trickyInput: 'Duplicates such as [-2, 0, 0, 2, 2].',
+    steps: [{ title: 'Skip equals', body: 'After a match, advance past repeated values on both sides.' }],
+  }),
+  '03': lesson('03', {
+    when: 'The answer is a contiguous range and adding one item can break one rule.',
+    whenNot: 'Do not reset the whole window when only the left edge is illegal. Signed products also break a simple shrink.',
+    counterexample: 'In abcabcbb, the second a removes only the first a. Resetting would lose bc.',
+    skeleton: 'let left = 0, best = 0;\nfor (let right = 0; right < s.length; right++) {\n  while (invalid(left, right)) left++;\n  best = Math.max(best, right - left + 1);\n}',
+    costs: 'Each index enters and leaves once: O(n) time.',
+    trickyInput: 'All identical characters, and k = 0 or 1 for products.',
+    steps: [{ title: 'Shrink while broken', body: 'Move left until the window is valid again, then record the answer.' }],
+  }),
+  '04': lesson('04', {
+    when: 'Many subarray sums share the same prefixes.',
+    whenNot: 'A positive-only sliding window is the wrong tool once numbers can be negative.',
+    counterexample: 'Subarray sum k needs the count of prefix sum - k, including prefix 0.',
+    skeleton: 'const count = new Map([[0, 1]]);\nlet sum = 0, answer = 0;\nfor (const value of nums) {\n  sum += value;\n  answer += count.get(sum - k) ?? 0;\n  count.set(sum, (count.get(sum) ?? 0) + 1);\n}',
+    costs: 'O(n) time and O(n) prefixes.',
+    trickyInput: '[1, -1, 0] with k = 0 has several empty-looking ranges.',
+    steps: [{ title: 'Seed zero', body: 'A subarray starting at index 0 matches a stored prefix of 0.' }],
+  }),
+  '05': lesson('05', {
+    when: 'Work nests, cancels, or waits for a later greater or smaller value.',
+    whenNot: 'A stack is the wrong structure for an unordered frequency count.',
+    counterexample: 'Daily temperatures must store indexes, not temperatures, or the distance is lost.',
+    skeleton: 'const stack = [];\nfor (let i = 0; i < nums.length; i++) {\n  while (stack.length && nums[stack.at(-1)] < nums[i]) {\n    const j = stack.pop();\n    answer[j] = i - j;\n  }\n  stack.push(i);\n}',
+    costs: 'Each index is pushed and popped once: O(n).',
+    trickyInput: 'A strictly decreasing row leaves every answer at the default.',
+    steps: [{ title: 'Pop while dominated', body: 'The current value resolves every smaller open index.' }],
+  }),
+  '06': lesson('06', {
+    when: 'You want the minimum capacity or speed such that a check becomes true.',
+    whenNot: 'Binary search the answer only when feasibility is monotonic.',
+    counterexample: 'Using (left + right) / 2 can lose the integer boundary; use left + ((right - left) >> 1).',
+    skeleton: 'while (left <= right) {\n  const mid = left + ((right - left) >> 1);\n  if (feasible(mid)) { answer = mid; right = mid - 1; }\n  else left = mid + 1;\n}',
+    costs: 'O(n log R) when each check scans the input.',
+    trickyInput: 'One day, or one package heavier than a guessed capacity.',
+    steps: [{ title: 'Prove the direction', body: 'If mid works, every larger mid works, so search lower.' }],
+  }),
+  '07': lesson('07', {
+    when: 'A local choice never blocks a better future choice under the stated rules.',
+    whenNot: 'Greedy fails for coin systems that are not canonical, and for limited stock transactions with a fee unless the state is tracked.',
+    counterexample: 'Jump Game II is not solved by always jumping to the farthest single step; track the end of the current jump.',
+    skeleton: 'let reach = 0;\nfor (let i = 0; i < nums.length; i++) {\n  if (i > reach) return false;\n  reach = Math.max(reach, i + nums[i]);\n}',
+    costs: 'Usually one O(n) scan and O(1) memory.',
+    trickyInput: '[2, 3, 1, 1, 4] needs two jumps, not one.',
+    steps: [{ title: 'State the safe choice', body: 'Say why taking it cannot make the remaining problem worse.' }],
+  }),
+  '08': lesson('08', {
+    when: 'The same smaller question appears inside many larger ones.',
+    whenNot: 'Do not use DP when a greedy proof or a direct formula already exists.',
+    counterexample: 'House Robber cannot take both neighbors, so dp[i] is max(dp[i - 1], dp[i - 2] + nums[i]).',
+    skeleton: 'const dp = Array(n + 1).fill(0);\ndp[1] = nums[0];\nfor (let i = 2; i <= n; i++) {\n  dp[i] = Math.max(dp[i - 1], dp[i - 2] + nums[i - 1]);\n}',
+    costs: 'Often O(n) time. Roll the array to O(1) when only a few previous states matter.',
+    trickyInput: 'Coin Change with no combination returns -1, not 0.',
+    steps: [{ title: 'Name the state', body: 'Write what dp[i] means before writing the loop.' }],
+  }),
+  '09': lesson('09', {
+    when: 'You must list every subset, permutation, or constrained arrangement.',
+    whenNot: 'Do not backtrack a counting problem that DP can answer directly.',
+    counterexample: 'Forgetting to pop after recursion duplicates the last choice in every later branch.',
+    skeleton: 'function walk(start, path) {\n  result.push(path.slice());\n  for (let i = start; i < nums.length; i++) {\n    path.push(nums[i]);\n    walk(i + 1, path);\n    path.pop();\n  }\n}',
+    costs: 'Subsets are O(n * 2^n). Permutations are O(n * n!).',
+    trickyInput: 'Duplicate values need a skip rule if the output must be unique.',
+    steps: [{ title: 'Copy the path', body: 'Push a slice, because later pops mutate the same array.' }],
+  }),
+  '10': lesson('10', {
+    when: 'Nodes connect through edges and you need a path, component, or group.',
+    whenNot: 'Do not revisit a node without a visited mark or parent link.',
+    counterexample: 'A tree diameter is not the deepest node from an arbitrary root; run the farthest search twice.',
+    skeleton: 'function find(x) {\n  if (parent[x] !== x) parent[x] = find(parent[x]);\n  return parent[x];\n}',
+    costs: 'Traversal is O(V + E). Union-find is nearly O(1) per operation with compression.',
+    trickyInput: 'Accounts merge needs both email ownership and transitive union.',
+    steps: [{ title: 'Mark before walking', body: 'Record visited when you enter, not after every neighbor returns.' }],
+  }),
+  '11': lesson('11', {
+    when: 'The statement mixes structures: random sets, sweep lines, binary simulation, or a deque window.',
+    whenNot: 'Do not force one favorite pattern onto a design that names several operations.',
+    counterexample: 'Sliding Window Maximum is not a plain shrinking window; the deque must stay decreasing.',
+    skeleton: 'const deque = [];\nfor (let i = 0; i < nums.length; i++) {\n  while (deque.length && deque[0] <= i - k) deque.shift();\n  while (deque.length && nums[deque.at(-1)] <= nums[i]) deque.pop();\n  deque.push(i);\n}',
+    costs: 'A sweep is O(n log n) after sorting events. A deque window is O(n).',
+    trickyInput: 'GetRandom after removing the last inserted value must stay uniform.',
+    steps: [{ title: 'List the operations', body: 'Write the required cost of each operation before coding.' }],
+  }),
+  '12': lesson('12', {
+    when: 'The prompt does not name the pattern. You choose it from the constraints.',
+    whenNot: 'Do not open an old solution or hint during a blind re-solve.',
+    counterexample: 'Recognizing a window as a prefix sum wastes the first half of the interview.',
+    skeleton: 'function solve(input) {\n  // 1. restate\n  // 2. name the pattern\n  // 3. state the cost\n}',
+    costs: 'State time and space before coding, then check them against the loops you wrote.',
+    trickyInput: 'A familiar title with one changed constraint, such as negatives or duplicates.',
+    steps: [{ title: 'Two minutes of recognition', body: 'Say the pattern out loud, then start from a blank signature.' }],
+  }),
+};
+
+export const lessonList = LEVELS.map((level) => LESSONS[level.id]);
