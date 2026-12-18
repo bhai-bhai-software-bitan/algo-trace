@@ -19,6 +19,10 @@ button:disabled,
   cursor: not-allowed;
 }
 
+dialog[open] {
+  margin: auto;
+}
+
 @keyframes start-breathe {
   0%,
   100% {
