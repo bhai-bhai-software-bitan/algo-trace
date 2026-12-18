@@ -187,4 +187,4 @@ export type ProgressEvent =
   | { type: 'note-miss'; levelId: LevelId; kind: MissKind; slug?: string; note: string; sourceRevision: number }
   | { type: 'clear-practice-miss'; slug: string; sourceRevision: number }
   | { type: 'browse' }
-  | { type: 'set-cursor'; cursor: Profile['cursor']; sourceRevision: number };
+  | { type: 'save-draft'; slug: string; editor: EditorState; sourceRevision: number }

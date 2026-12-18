@@ -115,8 +115,11 @@ export function transition(profile: Profile, event: ProgressEvent): Profile {
     current.needsReview = false;
     return next;
   }
-  if (event.type === 'set-cursor') {
-    next.cursor = event.cursor;
+  if (event.type === 'save-draft') {
+    const current = next.practice[event.slug] ?? { ...blank(), slug: event.slug };
+    current.draft = event.editor;
+    current.needsReview = true;
+    next.practice[event.slug] = current;
     return next;
   }
   if (event.type === 'start-boss') {
