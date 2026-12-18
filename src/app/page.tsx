@@ -1,20 +1,21 @@
-'use client';
+"use client";
 
-import Link from 'next/link';
-import { useMemo, useState } from 'react';
-import { Code2, Layers, PlayCircle, Search } from 'lucide-react';
-import { PROBLEMS } from '@/data/problems';
-import ProblemMeta from '@/components/ProblemMeta';
-import type { Difficulty } from '@/types/problem';
+import ProblemMeta from "@/components/ProblemMeta";
+import StudyPathSection from "@/components/StudyPathSection";
+import { PROBLEMS } from "@/data/problems";
+import type { Difficulty } from "@/types/problem";
+import { Code2, Layers, PlayCircle, Search } from "lucide-react";
+import Link from "next/link";
+import { useMemo, useState } from "react";
 
 function difficultyClass(difficulty: Difficulty) {
-  if (difficulty === 'Easy') return 'bg-emerald-500/15 text-emerald-400';
-  if (difficulty === 'Medium') return 'bg-amber-500/15 text-amber-400';
-  return 'bg-rose-500/15 text-rose-400';
+  if (difficulty === "Easy") return "bg-emerald-500/15 text-emerald-400";
+  if (difficulty === "Medium") return "bg-amber-500/15 text-amber-400";
+  return "bg-rose-500/15 text-rose-400";
 }
 
 export default function HomePage() {
-  const [search, setSearch] = useState('');
+  const [search, setSearch] = useState("");
 
   const filtered = useMemo(() => {
     const query = search.trim().toLowerCase();
@@ -23,18 +24,26 @@ export default function HomePage() {
         problem.title.toLowerCase().includes(query) ||
         problem.category.toLowerCase().includes(query) ||
         (problem.number != null && String(problem.number).includes(query)) ||
-        (problem.context ?? '').toLowerCase().includes(query) ||
-        (problem.companies ?? []).some((company) => company.toLowerCase().includes(query)) ||
-        (problem.algorithms ?? []).some((algorithm) => algorithm.toLowerCase().includes(query)) ||
+        (problem.context ?? "").toLowerCase().includes(query) ||
+        (problem.companies ?? []).some((company) =>
+          company.toLowerCase().includes(query),
+        ) ||
+        (problem.algorithms ?? []).some((algorithm) =>
+          algorithm.toLowerCase().includes(query),
+        ) ||
         (problem.leetcode != null &&
           (String(problem.leetcode.number).includes(query) ||
             problem.leetcode.title.toLowerCase().includes(query) ||
-            (problem.leetcode.neetcode ?? '').toLowerCase().includes(query))),
+            (problem.leetcode.neetcode ?? "").toLowerCase().includes(query))),
     );
   }, [search]);
 
-  const categories = Array.from(new Set(filtered.map((problem) => problem.category)));
-  const neetcodeCount = PROBLEMS.filter((problem) => problem.number != null).length;
+  const categories = Array.from(
+    new Set(filtered.map((problem) => problem.category)),
+  );
+  const neetcodeCount = PROBLEMS.filter(
+    (problem) => problem.number != null,
+  ).length;
   const extraCount = PROBLEMS.length - neetcodeCount;
 
   return (
@@ -50,27 +59,34 @@ export default function HomePage() {
               Visualize Your Code Step-by-Step
             </h1>
             <p className="max-w-2xl text-sm text-slate-400">
-              Every time you solve a NeetCode 150 / Blind 75 problem, add your solution and test cases
-              to{' '}
+              Every time you solve a NeetCode 150 / Blind 75 problem, add your
+              solution and test cases to{" "}
               <code className="rounded bg-slate-800 px-1.5 py-0.5 text-indigo-300">
                 src/data/problems/
               </code>
-              . Click any problem below to watch the AST engine animate its execution line-by-line.
+              . Click any problem below to watch the AST engine animate its
+              execution line-by-line.
             </p>
           </div>
 
           <div className="flex items-center gap-4 rounded-2xl border border-slate-800 bg-slate-950/70 px-6 py-4">
             <div>
-              <div className="text-3xl font-black text-emerald-400">{neetcodeCount} / 150</div>
+              <div className="text-3xl font-black text-emerald-400">
+                {neetcodeCount} / 150
+              </div>
               <div className="text-xs font-semibold tracking-wider text-slate-400 uppercase">
                 Problems Visualized
               </div>
               {extraCount > 0 && (
-                <div className="mt-2 text-xs font-semibold text-indigo-300">{extraCount} in Extras I</div>
+                <div className="mt-2 text-xs font-semibold text-indigo-300">
+                  {extraCount} in Extras I
+                </div>
               )}
             </div>
           </div>
         </div>
+
+        <StudyPathSection />
 
         <div className="relative">
           <Search className="absolute top-1/2 left-4 h-4 w-4 -translate-y-1/2 text-slate-500" />
@@ -85,7 +101,9 @@ export default function HomePage() {
         </div>
 
         {categories.length === 0 ? (
-          <p className="text-sm text-slate-400">No problems match that search.</p>
+          <p className="text-sm text-slate-400">
+            No problems match that search.
+          </p>
         ) : (
           <div className="space-y-8">
             {categories.map((category) => (
@@ -107,7 +125,9 @@ export default function HomePage() {
                         <div className="space-y-2">
                           <div className="flex items-center justify-between">
                             <span className="font-mono text-xs font-bold text-slate-400">
-                              {problem.number != null ? `#${problem.number}` : 'Extra'}
+                              {problem.number != null
+                                ? `#${problem.number}`
+                                : "Extra"}
                             </span>
                             <span
                               className={`rounded-full px-2.5 py-0.5 text-xs font-bold ${difficultyClass(problem.difficulty)}`}
@@ -118,12 +138,16 @@ export default function HomePage() {
                           <h2 className="text-lg font-bold text-slate-100 group-hover:text-indigo-300">
                             {problem.title}
                           </h2>
-                          <p className="line-clamp-2 text-xs text-slate-400">{problem.description}</p>
+                          <p className="line-clamp-2 text-xs text-slate-400">
+                            {problem.description}
+                          </p>
                           <ProblemMeta problem={problem} />
                         </div>
 
                         <div className="mt-5 flex items-center justify-between border-t border-slate-800/80 pt-3 text-xs font-semibold text-indigo-400">
-                          <span>{problem.testCases.length} Clickable Test Cases</span>
+                          <span>
+                            {problem.testCases.length} Clickable Test Cases
+                          </span>
                           <span className="inline-flex items-center gap-1 transition-transform group-hover:translate-x-1">
                             Visualize <PlayCircle className="h-4 w-4" />
                           </span>
