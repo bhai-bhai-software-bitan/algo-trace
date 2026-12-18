@@ -270,16 +270,16 @@ export default function ProblemVisualizerClient({
 
   return (
     <div className="min-h-screen bg-slate-950 px-4 py-6 text-slate-100 md:px-8">
-      <div className="mx-auto max-w-7xl space-y-6">
+      <div className="mx-auto w-full max-w-6xl space-y-6">
         <div className="flex flex-col justify-between gap-4 border-b border-slate-800 pb-5 lg:flex-row lg:items-center">
           <div className="space-y-1.5">
             <div className="flex flex-wrap items-center gap-3">
               <Link
                 className="inline-flex items-center gap-1.5 rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-medium text-slate-300 hover:bg-slate-800"
-                href="/"
+                href="/trace/"
               >
                 <ArrowLeft className="h-3.5 w-3.5" />
-                All 150 Problems
+                All traces
               </Link>
               <span className="rounded-full bg-indigo-500/10 px-3 py-1 text-xs font-bold text-indigo-400">
                 {problem.number != null ? `#${problem.number} • ` : ""}

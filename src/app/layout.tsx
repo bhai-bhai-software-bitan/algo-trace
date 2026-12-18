@@ -57,6 +57,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               >
                 Library
               </Link>
+              <Link
+                href="/trace/"
+                className="inline-flex min-h-11 items-center rounded-lg px-2 text-sm font-semibold"
+              >
+                Trace
+              </Link>
               <SaveLoad />
             </nav>
           </div>
